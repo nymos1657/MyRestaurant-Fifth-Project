@@ -1,0 +1,53 @@
+﻿<Page
+    x:Class="MyRes.Server"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:MyRes"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+
+    <ScrollViewer>
+        <StackPanel Padding="20" Spacing="16" Background="#FFF8F8F8">
+
+            <!-- Заголовок -->
+            <TextBlock Text="🍽️ My Restaurant Simulation" FontSize="28" FontWeight="Bold" Margin="0,0,0,10"/>
+
+            <TextBlock Text="Menu:" FontWeight="SemiBold"/>
+            <ComboBox x:Name="MenuComboBox" Width="400" />
+
+
+            <StackPanel Orientation="Horizontal" Spacing="10">
+                <TextBlock Text="How many chicken?" VerticalAlignment="Center"/>
+                <TextBox x:Name="ChickenCountTextBox" Width="120" InputScope="Number"/>
+            </StackPanel>
+           
+
+            <StackPanel Orientation="Horizontal" Spacing="10">
+                <TextBlock Text="How many egg?" VerticalAlignment="Center"/>
+                <TextBox x:Name="EggCountTextBox" Width="120" InputScope="Number"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="10">
+                <TextBox x:Name="CustomerNameTextBox" 
+                    Width="200" 
+                    PlaceholderText="Введите имя клиента"/>
+            </StackPanel>
+          
+            <StackPanel Orientation="Vertical" Spacing="10" Margin="0,10,0,0">
+                <Button x:Name="ReceiveRequestButton" Content="📥 Receive the request from a Customer" Click="ReceiveRequest"/>
+                <Button x:Name="SendToCookButton" Content="👨‍🍳 Send all Customer requests to the Cook" Click="SendToCook"/>
+            </StackPanel>
+
+            <TextBlock Text="Results:" FontWeight="SemiBold" Margin="0,10,0,0"/>
+            <TextBox x:Name="ResultsTextBox"
+                     AcceptsReturn="True"
+                     TextWrapping="Wrap"
+                     Height="120"
+                     Background="WhiteSmoke"
+                     BorderBrush="Gray"
+                     BorderThickness="1"
+                     Padding="6"/>
+        </StackPanel>
+    </ScrollViewer>
+</Page>
