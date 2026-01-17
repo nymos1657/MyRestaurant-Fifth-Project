@@ -36,7 +36,8 @@ namespace MyRes
                     tableRequests.Add<EggOrder>(customerName);
 
                 if (!string.IsNullOrEmpty(drinkName))
-                    tableRequests.Add<Drink>(customerName);
+                    if (!string.IsNullOrEmpty(drinkName) && drinkName != "NoDrink")
+                        tableRequests.AddInstance(new Drink(drinkName), customerName);
 
                 ResultsTextBox.Text += $"Заказ принят: клиент {customerName}, куриц {chickenQty}, яиц {eggQty}, напиток {drinkName}\n";
             }
@@ -49,29 +50,31 @@ namespace MyRes
             var tasks = cooks.Select(c => c.PrepareAsync(tableRequests));
             await Task.WhenAll(tasks);
 
-            lock (serverLock)
-            {
-                Serve(tableRequests);
-            }
+            Serve(tableRequests);
         }
 
         public void Serve(TableRequests requests)
         {
-            foreach (var kvp in requests.GetRequests().OrderBy(r => r.Key))
+            lock (serverLock)
             {
-                string customerName = kvp.Key;
-                var items = kvp.Value;
+                foreach (var kvp in requests.GetRequests().OrderBy(r => r.Key))
+                {
+                    string customerName = kvp.Key;
+                    var items = kvp.Value;
 
-                var grouped = items
-                    .GroupBy(i => i.Name)
-                    .Select(g => g.Count() > 1 ? $"{g.Count()} {g.Key}" : g.Key);
+                    var grouped = items
+                        .GroupBy(i => i.Name)
+                        .Select(g => g.Count() > 1 ? $"{g.Count()} {g.Key}" : g.Key);
 
-                string ordersText = string.Join(", ", grouped);
+                    string ordersText = string.Join(", ", grouped);
 
-                ResultsTextBox.Text += $"Заказы доставлены \"{customerName}\" : {ordersText}\n";
+                    ResultsTextBox.Text += $"Заказы доставлены \"{customerName}\" : {ordersText}\n";
+                }
+
+                ResultsTextBox.Text += "Приятного аппетита!\n";
+
+                requests.Clear();
             }
-
-            ResultsTextBox.Text += "Приятного аппетита!\n";
         }
 
         private void ReceiveRequest(object sender, RoutedEventArgs e)

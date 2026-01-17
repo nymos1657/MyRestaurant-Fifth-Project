@@ -16,7 +16,13 @@ namespace MyRes
 
             requests[customerName].Add(new T());
         }
+        public void AddInstance(IMenuItem item, string customerName)
+        {
+            if (!requests.ContainsKey(customerName))
+                requests[customerName] = new List<IMenuItem>();
 
+            requests[customerName].Add(item);
+        }
         public IEnumerable<T> Get<T>() where T : IMenuItem
         {
             foreach (var customer in requests.Values)
@@ -53,6 +59,11 @@ namespace MyRes
         public Dictionary<string, List<IMenuItem>> GetRequests()
         {
             return requests;
+        }
+
+        public void Clear()
+        {
+            requests.Clear();
         }
 
         IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
